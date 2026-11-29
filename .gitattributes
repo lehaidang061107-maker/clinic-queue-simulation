@@ -1,0 +1,9 @@
+# Giu LF cho du lieu va ket qua doi chieu tung byte, de test-c / test-console
+# khong lech tren Windows khi core.autocrlf=true.
+data/*.txt text eol=lf
+results/*.txt text eol=lf
+results/*.csv text eol=lf
+tests/data/*.txt text eol=lf
+tests/console/*.in text eol=lf
+tests/console/*.expected text eol=lf
+tests/console/*.sh text eol=lf

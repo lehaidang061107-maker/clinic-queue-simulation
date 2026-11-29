@@ -26,6 +26,8 @@ const char* const kGeneratedAPath = "build/test_c_generated_a.txt";
 const char* const kGeneratedBPath = "build/test_c_generated_b.txt";
 const char* const kDayGeneratedPath = "build/test_c_patients_day.txt";
 const char* const kComparisonPath = "build/test_c_comparison.txt";
+const char* const kLargeGeneratedPath = "build/test_c_patients_large.txt";
+const char* const kLargeResavedPath = "build/test_c_patients_large_resaved.txt";
 
 PatientInput patient(const std::string& id, int ticket, int arrival) {
     return {id, "Patient " + id, 30, Priority::Normal, 1, ticket, arrival, 5};
@@ -278,6 +280,69 @@ void checkProjectDataFiles() {
     std::cout << "PASS project sample coverage, mixed input and deterministic day data\n";
 }
 
+// Giai doan 5: bo 10.000 ban ghi (seed 2026, gio dong 480, thoi luong 5-15).
+void checkLargeData() {
+    GeneratorConfig config;
+    config.patientCount = 10000;
+    config.closingTime = 480;
+    config.minServiceDuration = 5;
+    config.maxServiceDuration = 15;
+    config.seed = 2026;
+    PatientStore generated;
+    std::string error;
+    assert(generatePatients(config, generated, error) && error.empty());
+    assert(generated.size() == 10000);
+    assert(savePatients(kLargeGeneratedPath, generated, error) && error.empty());
+    // Sinh lai cung cau hinh phai ra dung tep da nop.
+    assert(readFile(kLargeGeneratedPath) == readFile("data/patients_large.txt"));
+
+    // Nap -> luu -> nap lai: du 10.000 ban ghi, tung truong khop.
+    PatientStore loaded;
+    std::ostringstream diagnostics;
+    const LoadResult first = loadPatients("data/patients_large.txt", loaded, 480, diagnostics);
+    assert(first.opened && first.headerValid);
+    assert(first.accepted == 10000 && first.rejected == 0 && loaded.size() == 10000);
+    assert(savePatients(kLargeResavedPath, loaded, error) && error.empty());
+    PatientStore reloaded;
+    const LoadResult second = loadPatients(kLargeResavedPath, reloaded, 480, diagnostics);
+    assert(second.accepted == 10000 && second.rejected == 0 && reloaded.size() == 10000);
+
+    int counts[4][3] = {};
+    const PatientStore::Node* a = generated.head();
+    const PatientStore::Node* b = loaded.head();
+    const PatientStore::Node* c = reloaded.head();
+    for (int i = 0; i < 10000; ++i) {
+        assert(a && b && c);
+        const PatientInput& x = a->patient.input;
+        const PatientInput& y = b->patient.input;
+        const PatientInput& z = c->patient.input;
+        assert(x.id == y.id && y.id == z.id);
+        assert(x.fullName == y.fullName && y.fullName == z.fullName);
+        assert(x.age == y.age && y.age == z.age);
+        assert(x.priority == y.priority && y.priority == z.priority);
+        assert(x.specialtyId == y.specialtyId && y.specialtyId == z.specialtyId);
+        assert(x.ticketNumber == y.ticketNumber && y.ticketNumber == z.ticketNumber);
+        assert(x.arrivalTime == y.arrivalTime && y.arrivalTime == z.arrivalTime);
+        assert(x.serviceDuration == y.serviceDuration && y.serviceDuration == z.serviceDuration);
+        assert(x.arrivalTime >= 0 && x.arrivalTime < 480);
+        assert(x.serviceDuration >= 5 && x.serviceDuration <= 15);
+        assert(x.ticketNumber == i + 1);
+        ++counts[x.specialtyId][static_cast<int>(x.priority)];
+        a = a->next;
+        b = b->next;
+        c = c->next;
+    }
+    assert(!a && !b && !c);
+    // Bang phan bo ghi trong G5_C_Ban_giao.md.
+    assert(counts[1][0] == 355 && counts[1][1] == 1630 && counts[1][2] == 1307);
+    assert(counts[2][0] == 336 && counts[2][1] == 1662 && counts[2][2] == 1331);
+    assert(counts[3][0] == 317 && counts[3][1] == 1728 && counts[3][2] == 1334);
+    std::remove(kLargeGeneratedPath);
+    std::remove(kLargeResavedPath);
+
+    std::cout << "PASS large data 10000: regenerate identical file, load-save-load, distribution\n";
+}
+
 } // namespace
 
 int main() {
@@ -285,5 +350,6 @@ int main() {
     checkFileIO();
     checkGenerator();
     checkProjectDataFiles();
+    checkLargeData();
     return 0;
 }

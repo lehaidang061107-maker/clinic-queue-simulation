@@ -2,7 +2,7 @@
 
 Đề tài 6 — Mô phỏng hàng đợi khám bệnh bằng C++17, giao diện console trên Windows và macOS.
 
-**Hiện trạng (26/11/2026):** giai đoạn 1–4 đã merge vào `develop`. Chương trình chạy trọn ngày, ghi nhật ký từng phút và so sánh 4 kịch bản; kết quả chính thức nằm trong `results/`. Giai đoạn 5 (kiểm thử, bộ 10.000 bản ghi, đo hiệu năng và bộ nhớ) bắt đầu; phần giai đoạn 4 của B từng bị một commit tích hợp ghi đè đã được khôi phục. Xem [tổng quan giai đoạn 5](docs/11_Tong_quan_giai_doan_5.md).
+**Hiện trạng (29/11/2026):** giai đoạn 1–5 đã merge. Chương trình chạy trọn ngày, ghi nhật ký từng phút, so sánh 4 kịch bản; có bộ 10.000 bản ghi, `make bench`, kiểm thử trên macOS và Linux (ASan đạt). Giai đoạn 6 đã có **báo cáo** và **slide** nháp hoàn chỉnh trong [docs/Giai Doan 6](docs/Giai%20Doan%206/); còn việc điền họ tên, đóng góp thực tế và chạy lại Windows/WSL (xem cuối tài liệu).
 
 ## Mục tiêu
 
@@ -192,13 +192,19 @@ Kết quả chính (`results/comparison.txt`, 180 người):
 
 Ưu tiên chuyển thời gian chờ từ mức 0/1 sang mức 2 mà gần như không đổi chờ TB chung; thêm phòng giảm chờ TB chung khoảng 95%. Với 2 phòng/khoa, hai chế độ chỉ khác nhau ở 5 lượt gọi vượt.
 
-### Giai đoạn 5 — Kiểm thử và thực nghiệm (đang làm)
+### Giai đoạn 5 — Kiểm thử và thực nghiệm
 
-- Mốc 0: khôi phục phần G4 của B (đã xong); chạy Windows và ASan (C); kiểm tra chéo ca `b_*` (A).
-- Bộ `data/patients_large.txt` 10.000 bản ghi; `make bench` đo thời gian mô phỏng, Merge Sort, nạp/lưu với N = 1.000–20.000 trên ít nhất 2 máy; đo bộ nhớ đỉnh và rò rỉ trên bộ lớn.
-- Bảng kiểm thử tổng hợp, biểu đồ và nhận xét đối chiếu độ phức tạp. Chi tiết: [tổng quan](docs/11_Tong_quan_giai_doan_5.md), [phân công](docs/12_Phan_cong_giai_doan_5.md).
+- **Leader:** tối ưu `Simulation` từ Θ(N²) xuống Θ(N) (con trỏ `arrivalCursor_`, bộ đếm hoàn tất; lịch khám không đổi); viết hộ `make bench`; nháp độ phức tạp.
+- **A:** test 100.000 phần tử và 10.000 bệnh nhân; đo bộ nhớ Windows; bảng kiểm thử tổng hợp.
+- **B:** `make bench`, biểu đồ và nhận xét (Windows); số đo macOS sau tối ưu và bảng trước/sau (bàn giao B §7).
+- **C (Leader làm bù phần chạy được):** `data/patients_large.txt` (trước đó rỗng) 10.000 bản ghi, test nạp–lưu–nạp, ASan + UBSan trên Linux, `.gitattributes` cho dấu xuống dòng. Windows và WSL thật còn chờ C.
+- Chi tiết: [tổng quan](docs/11_Tong_quan_giai_doan_5.md), [phân công](docs/12_Phan_cong_giai_doan_5.md), bàn giao trong `docs/Giai Doan 5/`.
 
-Giai đoạn 6 (báo cáo, slide, bộ nộp cuối) chưa làm.
+### Giai đoạn 6 — Hoàn thiện và bảo vệ
+
+- [Báo cáo](docs/Giai%20Doan%206/G6_Bao_cao.md) (Markdown; bản Word [G6_Bao_cao.docx](docs/Giai%20Doan%206/G6_Bao_cao.docx)): 12 chương và 2 phụ lục, gồm giới thiệu, cơ sở lý thuyết, thiết kế, cấu trúc dữ liệu và mã giả, mô phỏng và chạy tay, độ phức tạp, ảnh console, bảng kiểm thử, thực nghiệm, kết luận và tài liệu tham khảo.
+- [Slide](docs/Giai%20Doan%206/G6_Slide.pptx): 15 slide, có ghi chú thuyết trình theo mốc thời gian cho 10 phút và slide câu hỏi vấn đáp.
+- **Việc còn lại cho nhóm** (không thể làm thay): điền họ tên và MSSV ở trang bìa báo cáo và slide 1; mỗi người rà bảng đóng góp (chương 3) và tự đọc phần mã của mình để trả lời vấn đáp; C chạy lại Windows và WSL; in hoặc xuất PDF báo cáo và kiểm tra số trang.
 
 ## Giải thích menu console theo giai đoạn
 
@@ -237,8 +243,8 @@ Phong 1 (Noi): cho thuong=1, cho uu tien=0, dang kham=BN01, ket thuc=5
 - **GĐ2 (cấu trúc dữ liệu):** từng mô-đun (FIFO, heap, thống kê, kho, tệp, menu) được kiểm thử riêng; menu chưa nối đủ vào mô phỏng.
 - **GĐ3 (chức năng cơ bản):** menu 1–8 và 0 chạy được với mô-đun thật; kiểm thử bằng kịch bản `tests/console/*.in` (`make test-console`).
 - **GĐ4 (mô phỏng và thống kê):** mô phỏng trọn ngày, nhật ký ra tệp, mục 9 so sánh 4 kịch bản.
-- **GĐ5 (đang làm):** bộ 10.000 bản ghi, đo thời gian và bộ nhớ, ASan và Windows.
-- **GĐ6 (chưa làm):** báo cáo, slide, bộ nộp cuối.
+- **GĐ5:** bộ 10.000 bản ghi, đo thời gian và bộ nhớ, ASan và Windows.
+- **GĐ6:** báo cáo, slide, bộ nộp cuối (đã có bản hoàn chỉnh, nhóm điền thông tin cá nhân).
 
 ## Kế hoạch và tài liệu thiết kế
 
@@ -248,4 +254,5 @@ Phong 1 (Noi): cho thuong=1, cho uu tien=0, dang kham=BN01, ket thuc=5
 - Giai đoạn 3: [tổng quan](docs/06_Tong_quan_giai_doan_3.md), [phân công](docs/07_Phan_cong_giai_doan_3.md), bàn giao trong `docs/Giai Doan 3/`
 - Giai đoạn 4: [tổng quan](docs/08_Tong_quan_giai_doan_4.md), [phân công](docs/09_Phan_cong_giai_doan_4.md), bàn giao trong `docs/Giai Doan 4/`, [nháp Mô phỏng](docs/Giai%20Doan%204/G4_Leader_Mo_phong_nhap.md)
 - Giai đoạn 5: [tổng quan](docs/11_Tong_quan_giai_doan_5.md), [phân công](docs/12_Phan_cong_giai_doan_5.md), bàn giao trong `docs/Giai Doan 5/`
+- Giai đoạn 6: [báo cáo](docs/Giai%20Doan%206/G6_Bao_cao.md), [slide](docs/Giai%20Doan%206/G6_Slide.pptx)
 - [Quy trình Git cho thành viên](MEMBER_GIT_WORKFLOW.md)

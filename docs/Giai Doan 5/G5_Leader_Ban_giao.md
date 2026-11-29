@@ -11,8 +11,8 @@ Theo mục Leader của [phân công giai đoạn 5](../12_Phan_cong_giai_doan_5
 | 1 | Duyệt `make bench` của B | **Xong**: Leader viết hộ ở PR #37 (`-O2`, tắt in từng phút và nhật ký, tách thời gian sinh dữ liệu); số đo "trước" ở `results/bench_macos-truoc-toi-uu.csv` |
 | 2 | Quyết định và cài tối ưu | **Xong** |
 | 3 | Nháp Độ phức tạp và hiệu năng | **Xong**, số đo chính thức chờ B |
-| 4 | Cập nhật bảng môi trường README | Dòng macOS đã cập nhật; dòng Windows và Linux/WSL **chờ C** |
-| 5 | Duyệt PR theo thứ tự C → B → A → Leader | Chờ các PR |
+| 4 | Cập nhật bảng môi trường README | **Xong** ngày 29/11: macOS, Linux (Docker), Windows (số của A và B). Còn hai dòng chờ C: Windows sau `.gitattributes`, WSL thật |
+| 5 | Duyệt PR theo thứ tự C → B → A → Leader | PR của A (#39) và B (#40) đã merge; C chưa nộp nên Leader làm bù phần chạy được và nộp chung một PR (xem [bàn giao C](G5_C_Ban_giao.md)) |
 
 **Tối ưu (việc 2).** Số đo trước tối ưu cho thấy mô phỏng tăng gấp 4 lần mỗi khi gấp đôi N (2,8 s ở 20.000 người, 1 phòng/khoa) vì mỗi phút duyệt lại cả kho hai lần. Đã sửa:
 
@@ -58,3 +58,11 @@ make test-console
 - **C:** Windows và ASan (WSL) ở mốc 0; sinh dữ liệu vẫn O(N²) trong `PatientStore::add` ([nháp §4](G5_Leader_Do_phuc_tap_nhap.md#4-chỗ-nghẽn-còn-lại)), nhóm quyết định có sửa hay không.
 - **Giới hạn của tối ưu:** `arrivalCursor_` giả định kho không bị xóa hay nạp lại khi phiên đang chạy mà chưa `initialize` lại. Điều này đã đúng sẵn với phòng và hàng đợi (giữ con trỏ tới bệnh nhân). `ConsoleUI` giữ được giả định: menu 1 (nạp) và menu 2 (sinh) từ chối khi phiên đã khởi tạo, và không có đường nào xóa kho giữa phiên.
 - ASan vẫn chưa chạy được trên máy macOS của Leader (lỗi toolchain lúc khởi động); thay bằng `leaks` và UBSan.
+
+## 5. Cập nhật 29/11/2026
+
+- `data/patients_large.txt` trong kho rỗng (0 byte); đã sinh lại đủ 10.000 bản ghi và thêm test (xem [bàn giao C](G5_C_Ban_giao.md)).
+- Đã chạy `make bench MACHINE=macos` (bản sau tối ưu) và ghi bảng trước/sau vào [bàn giao B §7](G5_B_Ban_giao.md#7-bổ-sung-đo-macos-sau-tối-ưu-và-bảng-trướcsau-leader-làm-bù-cho-b). Số đo tạm trong nháp §3 được thay bằng số chính thức này khi viết báo cáo.
+- `make test-asan` đạt trên Linux (Docker); ASan + UBSan trên bộ 10.000 qua menu 9: 0 lỗi.
+- Thêm `.gitattributes` ép `LF` cho tệp dữ liệu và kết quả: nguyên nhân gốc của lỗi `test-c` trên Windows.
+- Đo bộ nhớ macOS: `results/memory_macos.txt`.

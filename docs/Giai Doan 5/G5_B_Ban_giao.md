@@ -69,3 +69,33 @@ Merge Sort tang tu 0,1205 ms o N = 1.000 len 3,6130 ms o N = 20.000. Duong nay g
 
 - Them so do macOS sau toi uu neu Leader hoac nguoi co macOS chay `mingw32-make` khong the thay the.
 - Neu may thu hai chay lai benchmark, can ghi cung format `results/bench_<may>.csv`.
+
+## 7. Bổ sung: đo macOS sau tối ưu và bảng trước/sau (Leader làm bù cho B)
+
+Phần B còn thiếu hai việc: số đo macOS sau tối ưu và bảng trước/sau. Leader chạy `make bench MACHINE=macos` (macOS 26.5.2 arm64, Apple clang 16.0.0, `-O2`, commit `8cdfbd1`, ngày 29/11/2026) và lưu `results/bench_macos.csv` (100 dòng dữ liệu). Bản trước tối ưu là `results/bench_macos-truoc-toi-uu.csv` (commit `08345d0`).
+
+**Lưu ý độ nhiễu.** Lúc đo, máy macOS đang chạy thêm một ứng dụng nặng (tải CPU nền 5–10); số đo sinh dữ liệu và nạp tệp ở bản "sau" cao hơn bản "trước" khoảng 2,5 lần dù mã sinh dữ liệu không đổi, nên **không dùng các cột đó để so trước/sau**. Chênh lệch của mô phỏng (hàng trăm lần ở N = 20.000) lớn hơn nhiều so với độ nhiễu, nên kết luận về bậc tăng không bị ảnh hưởng. Muốn số sạch hơn cần chạy lại khi máy rảnh.
+
+Thời gian mô phỏng, trung vị 5 lần, bật ưu tiên (ms):
+
+| N | 1 phòng: trước | 1 phòng: sau | 2 phòng: trước | 2 phòng: sau |
+|---:|---:|---:|---:|---:|
+| 1.000 | 4,665 | 0,433 | 2,434 | 1,020 |
+| 2.000 | 40,631 | 2,007 | 20,108 | 1,706 |
+| 5.000 | 208,868 | 5,204 | 104,005 | 3,625 |
+| 10.000 | 790,456 | 7,505 | 397,363 | 8,249 |
+| 20.000 | 2975,445 | 18,555 | 1498,203 | 18,631 |
+
+Độ dốc log–log giữa N = 1.000 và N = 20.000 (mô phỏng, bật ưu tiên): trước 2,16 (1 phòng) và 2,14 (2 phòng), tức tăng theo N²; sau 1,25 và 0,97, tức gần N. Ở N = 20.000, bản sau nhanh hơn khoảng 160 lần (1 phòng) và 80 lần (2 phòng). Phút kết thúc ngày không đổi (67.950 với 1 phòng và 34.012 với 2 phòng ở N = 20.000, ở cả hai bản), nhất quán với lịch khám không đổi.
+
+Biểu đồ: [trước/sau tối ưu](../Giai%20Doan%206/img/g6_truoc_sau_toi_uu.png), [các thành phần thời gian](../Giai%20Doan%206/img/g6_thanh_phan_thoi_gian.png), [macOS và Windows](../Giai%20Doan%206/img/g6_macos_windows.png).
+
+Nhận xét đối chiếu độ phức tạp:
+
+- **Mô phỏng:** sau tối ưu, độ dốc trên Windows là 1,05–1,09 và trên macOS 0,89–1,25 (nhiễu); khớp Θ(N) đã nêu ở chương Độ phức tạp. Hai phòng/khoa không đổi bậc: ở N = 20.000, 17,474 ms (2 phòng) so với 17,720 ms (1 phòng) trên Windows.
+- **Merge Sort:** độ dốc 1,03–1,08 trên cả hai máy, phù hợp N log N (N log N tăng hơi hơn tuyến tính một chút ở khoảng N này).
+- **Sinh và nạp dữ liệu:** độ dốc 1,85–2,22 trên cả hai máy; đây là O(N²) của `PatientStore::add`. Ở N = 20.000 trên Windows sinh dữ liệu mất 5.921 ms, gấp khoảng 330 lần mô phỏng (17,7 ms); toàn chương trình bị chi phối bởi phần này chứ không phải bởi heap hay mô phỏng.
+- **Lưu tệp:** độ dốc 0,8–0,9, O(N).
+- **Vì sao không phải O(log n):** heap chỉ làm một lần gọi khám tốn O(log q); mỗi người vẫn phải được tiếp nhận, xếp hàng, gọi khám và thống kê, nên mô phỏng tối thiểu Θ(N).
+
+Hai máy đã đo (macOS của Leader, Windows của B) nên thỏa yêu cầu "ít nhất 2 máy".

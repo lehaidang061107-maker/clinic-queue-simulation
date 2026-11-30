@@ -2,14 +2,14 @@
 
 **Phụ trách:** `data/patients_large.txt`, `tests/test_c.cpp`, kiểm thử Windows và ASan.
 
-> **Cập nhật 30/11/2026:** dữ liệu lớn, test tái sinh/nạp-lưu và kết quả Linux ASan đã được merge trước đó. C đã tự chạy lại toàn bộ test trên Windows và tạo số đo benchmark Windows riêng (`results/bench_windows_c.csv`). Ubuntu WSL đã cài xong, đang chờ tạo user Linux ở lần mở đầu tiên để chạy ASan.
+> **Cập nhật 30/11/2026:** dữ liệu lớn, test tái sinh/nạp-lưu và kết quả Linux ASan đã được merge trước đó. C đã chạy lại toàn bộ test và benchmark trên Windows, đồng thời hoàn tất `make test-asan` và ASan/UBSan trên bộ 10.000 bệnh nhân trong WSL Ubuntu.
 
 ## 1. Đã làm gì
 
 | # | Việc theo phân công | Trạng thái |
 |---|---|---|
 | 1 | Windows: `mingw32-make`, `test-all`, `test-console` | **Đạt ngày 30/11/2026** trên Windows 11 Pro build 26200, MSYS2 GCC 16.2.0, GNU Make 4.4.1: `mingw32-make all test-all test-console`; toàn bộ test đạt, gồm test dữ liệu 10.000 và kiểm tra CRLF sau `.gitattributes` |
-| 2 | ASan trên WSL | Ubuntu WSL đã cài; **chưa chạy** vì lần khởi tạo đầu cần tạo user Linux tương tác. Trước đó Leader đã chạy `make test-asan` và kịch bản 10.000 người trên Docker Linux, đạt (xem mục 3) |
+| 2 | ASan trên WSL | **Đạt ngày 30/11/2026** trên Ubuntu WSL 26.04.1 LTS, GCC 15.2.0: `make test-asan` thành công; không có sanitizer diagnostics |
 | 3 | `data/patients_large.txt` (10.000 người, seed 2026, giờ đóng 480, thời lượng 5–15) | **Xong.** Tệp trong kho trước đó rỗng (0 byte); đã sinh bằng menu 2. Bảng phân bố ở mục 2 |
 | 4 | Thêm vào `test_c.cpp`: sinh lại đúng tệp; nạp → lưu → nạp lại | **Xong** (hàm `checkLargeData`) |
 | 5 | ASan với `patients_large.txt` qua menu 9 | **Xong** trên Linux (mục 3) |
@@ -37,6 +37,7 @@ Phút đến trung bình 237,5 (mọi bản ghi trong `[0, 480)`); thời lượ
 | Leader | macOS 26.5.2 arm64, Apple clang 16.0.0, GNU Make 3.81 | `8cdfbd1` + thay đổi của nhánh này |
 | Docker | Linux 7.0 (linuxkit) aarch64, Ubuntu 24.04, GCC 13.3.0, GNU Make 4.3 | cùng nhánh |
 | C | Windows 11 Pro build 26200, MSYS2 UCRT64 GCC 16.2.0, GNU Make 4.4.1, Git Bash | `8c32746` |
+| C | Ubuntu 26.04.1 LTS trên WSL2, kernel 6.18.58.1-microsoft-standard-WSL2, GCC 15.2.0, GNU Make 4.4.1 | `72b18f3` |
 
 ```bash
 make && make test-all && make test-console
@@ -59,7 +60,9 @@ printf '9\n\n<tệp kết quả>\n0\n<tệp working>\n' | ./build/sim_asan
 | Test mới `large data 10000` | PASS | PASS | PASS | Đạt |
 | `mingw32-make all test-all test-console` | Build và toàn bộ test đạt | — | — | **Đạt trên Windows** (33 nhóm unit test, 25/25 ca console; gồm `test-c` và test 10.000) |
 | `mingw32-make bench MACHINE=windows_c` | 5 kích thước × 4 cấu hình × 5 lần | — | — | **100 dòng đo**, lưu `results/bench_windows_c.csv` |
-| `make test-asan` trên WSL Ubuntu | ASan không phát hiện lỗi | — | Chưa chạy; chờ tạo user Linux lần đầu | Chờ |
+| `make test-asan` trên WSL Ubuntu | ASan không phát hiện lỗi | — | **Đạt**; test Leader gồm bất biến dữ liệu 10.000, test console mẫu ASan đạt | Đạt |
+| ASan + UBSan, menu 9 trên `patients_large.txt` trong WSL | Nạp 10.000, không báo lỗi sanitizer | — | Nạp 10.000/0 từ chối; 0 ASan/UBSan/LeakSanitizer diagnostics | Đạt |
+| Bảng menu 9 WSL so với bản `-O2` | Khớp từng byte | — | `cmp` khớp | Đạt |
 
 Kết quả bốn kịch bản trên 10.000 người (đầu ra menu 9, Linux; trùng bản ASan):
 
@@ -76,5 +79,4 @@ Test mới trong `tests/test_c.cpp` (`checkLargeData`): sinh lại với cùng c
 
 ## 4. Còn lại
 
-- **WSL (C):** sau khi cài Ubuntu xong, cài `build-essential`, clone/cập nhật repo trên WSL, rồi chạy `make test-asan` và menu 9 trên `patients_large.txt` dưới ASan/UBSan; ghi distro/compiler/commit/kết quả vào đây. Kết quả Docker Linux không thay thế lần chạy WSL này.
 - **Sinh và nạp dữ liệu vẫn O(N²)** trong `PatientStore::add` (xem chương Độ phức tạp trong báo cáo). Ở 10.000 người mất khoảng 0,9 s trên macOS; nhóm quyết định giữ nguyên để không đổi giao diện chung, ghi rõ là hạn chế đã biết.

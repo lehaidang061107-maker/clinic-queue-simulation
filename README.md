@@ -135,8 +135,8 @@ make bench MACHINE=macos   # đo hiệu năng (-O2), ghi results/bench_macos.csv
 | macOS 26.5.2 arm64 (Leader, 29/11/2026, sau G5) | Apple clang 16.0.0, GNU Make 3.81 | `make` không cảnh báo; `test-all` 33 nhóm PASS (A 12, B 4, C 5, Leader 12); `test-console` 25/25; `make bench MACHINE=macos` ra `results/bench_macos.csv`; bộ nhớ đỉnh theo N ở `results/memory_macos.txt` |
 | Linux arm64 trong Docker (Ubuntu 24.04, GCC 13.3.0, GNU Make 4.3, 29/11/2026) | `make` | `make` không cảnh báo; `test-all` 33 nhóm PASS; `test-console` 25/25; **`make test-asan` đạt**; ASan + UBSan trên `patients_large.txt` qua menu 9: 0 lỗi, kết quả trùng bản `-O2` |
 | Windows 11, MSYS2 (A và B, 27/11/2026, trước khi merge PR cuối G5) | GCC 15.2.0 / 16.2.0, `mingw32-make` | `test-a`, `test-b`, `test-leader` và 25 ca console đạt; `test-c` lệch một phép so sánh tệp vì `CRLF` (đã thêm `.gitattributes`); `bench_windows.csv` |
-| Windows sau khi có `.gitattributes` và test 10.000 | — | **Chưa chạy** (việc của C) |
-| WSL Ubuntu, `make test-asan` | — | **Chưa chạy** trên WSL thật; Linux Docker đã đạt |
+| Windows 11 Pro build 26200, MSYS2 GCC 16.2.0 / GNU Make 4.4.1 (C, 30/11/2026) | `mingw32-make` | `all test-all test-console` đạt; 33 nhóm unit test, 25/25 console (gồm C, dữ liệu 10.000); `bench_windows_c.csv` có 100 phép đo |
+| WSL Ubuntu, `make test-asan` | — | Ubuntu đã cài, chờ khởi tạo user Linux lần đầu; Linux Docker đã đạt |
 
 Trên Windows chạy `mingw32-make` rồi `build\clinic_simulator.exe < tests\console\leader_three_priority.in`. `make test-console` cần `sh` (có sẵn trong Git Bash/MSYS2). `make test-asan` build với `-fsanitize=address` rồi chạy test-leader và bộ mẫu ở 4 cấu hình; MinGW không hỗ trợ ASan nên chạy trong WSL Ubuntu.
 

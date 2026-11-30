@@ -2,18 +2,18 @@
 
 **Phụ trách:** `data/patients_large.txt`, `tests/test_c.cpp`, kiểm thử Windows và ASan.
 
-> **Ai làm phần nào.** Phần C của giai đoạn 5 chưa được C nộp nên Leader làm bù các việc chạy được trên máy macOS và Docker (Linux). **Việc chạy trên Windows và WSL thật vẫn chưa có kết quả riêng của C**; mục 4 ghi rõ chỗ còn thiếu. Số đo Windows hiện có là của A và B (`G5_A_Ban_giao.md`, `G5_B_Ban_giao.md`, `results/bench_windows.csv`).
+> **Cập nhật 30/11/2026:** dữ liệu lớn, test tái sinh/nạp-lưu và kết quả Linux ASan đã được merge trước đó. C đã tự chạy lại toàn bộ test trên Windows và tạo số đo benchmark Windows riêng (`results/bench_windows_c.csv`). Ubuntu WSL đã cài xong, đang chờ tạo user Linux ở lần mở đầu tiên để chạy ASan.
 
 ## 1. Đã làm gì
 
 | # | Việc theo phân công | Trạng thái |
 |---|---|---|
-| 1 | Windows: `mingw32-make`, `test-all`, `test-console` | **Chưa có từ C.** A và B đã chạy trên Windows: `test-a`, `test-b`, `test-leader`, 25 ca console đạt. `test-c` lệch một phép so sánh tệp vì `CRLF` (xem mục 4); đã thêm `.gitattributes` để khắc phục, **chưa chạy lại trên Windows** |
-| 2 | ASan trên WSL | **Thay bằng Docker Linux** (Ubuntu 24.04 arm64, GCC 13.3): `make test-asan` đạt; menu 9 trên `patients_large.txt` dưới ASan + UBSan: 0 lỗi (mục 3). **Chưa chạy trên WSL thật** |
+| 1 | Windows: `mingw32-make`, `test-all`, `test-console` | **Đạt ngày 30/11/2026** trên Windows 11 Pro build 26200, MSYS2 GCC 16.2.0, GNU Make 4.4.1: `mingw32-make all test-all test-console`; toàn bộ test đạt, gồm test dữ liệu 10.000 và kiểm tra CRLF sau `.gitattributes` |
+| 2 | ASan trên WSL | Ubuntu WSL đã cài; **chưa chạy** vì lần khởi tạo đầu cần tạo user Linux tương tác. Trước đó Leader đã chạy `make test-asan` và kịch bản 10.000 người trên Docker Linux, đạt (xem mục 3) |
 | 3 | `data/patients_large.txt` (10.000 người, seed 2026, giờ đóng 480, thời lượng 5–15) | **Xong.** Tệp trong kho trước đó rỗng (0 byte); đã sinh bằng menu 2. Bảng phân bố ở mục 2 |
 | 4 | Thêm vào `test_c.cpp`: sinh lại đúng tệp; nạp → lưu → nạp lại | **Xong** (hàm `checkLargeData`) |
 | 5 | ASan với `patients_large.txt` qua menu 9 | **Xong** trên Linux (mục 3) |
-| 6 | `make bench` trên Windows gửi B | Đã có `results/bench_windows.csv` (do B chạy trên máy Windows của B) |
+| 6 | `make bench` trên Windows gửi B | **Đạt ngày 30/11/2026**: `mingw32-make bench MACHINE=windows_c`, 100 dòng đo (5 kích thước × 4 cấu hình × 5 lần); kết quả riêng của C trong `results/bench_windows_c.csv`. `results/bench_windows.csv` của B được giữ nguyên |
 
 ## 2. Bộ dữ liệu 10.000 bản ghi
 
@@ -36,6 +36,7 @@ Phút đến trung bình 237,5 (mọi bản ghi trong `[0, 480)`); thời lượ
 |---|---|---|
 | Leader | macOS 26.5.2 arm64, Apple clang 16.0.0, GNU Make 3.81 | `8cdfbd1` + thay đổi của nhánh này |
 | Docker | Linux 7.0 (linuxkit) aarch64, Ubuntu 24.04, GCC 13.3.0, GNU Make 4.3 | cùng nhánh |
+| C | Windows 11 Pro build 26200, MSYS2 UCRT64 GCC 16.2.0, GNU Make 4.4.1, Git Bash | `8c32746` |
 
 ```bash
 make && make test-all && make test-console
@@ -56,6 +57,9 @@ printf '9\n\n<tệp kết quả>\n0\n<tệp working>\n' | ./build/sim_asan
 | Kết quả bản ASan so với bản `-O2` | Trùng từng byte | — | Trùng từng byte | Đạt |
 | Bộ nhớ đỉnh, menu 9 trên 10.000, `-O2` | — | — | 4.980 KB (RSS); 33.468 KB khi bật ASan | Số đo |
 | Test mới `large data 10000` | PASS | PASS | PASS | Đạt |
+| `mingw32-make all test-all test-console` | Build và toàn bộ test đạt | — | — | **Đạt trên Windows** (33 nhóm unit test, 25/25 ca console; gồm `test-c` và test 10.000) |
+| `mingw32-make bench MACHINE=windows_c` | 5 kích thước × 4 cấu hình × 5 lần | — | — | **100 dòng đo**, lưu `results/bench_windows_c.csv` |
+| `make test-asan` trên WSL Ubuntu | ASan không phát hiện lỗi | — | Chưa chạy; chờ tạo user Linux lần đầu | Chờ |
 
 Kết quả bốn kịch bản trên 10.000 người (đầu ra menu 9, Linux; trùng bản ASan):
 
@@ -72,6 +76,5 @@ Test mới trong `tests/test_c.cpp` (`checkLargeData`): sinh lại với cùng c
 
 ## 4. Còn lại
 
-- **Windows (C):** chạy `mingw32-make`, `mingw32-make test-all`, `mingw32-make test-console` trên nhánh đã merge và ghi kết quả; xác nhận `test-c` đạt sau khi có `.gitattributes`. Nếu Git trên máy C đã có tệp `data/*.txt` kiểu `CRLF`, cần `git rm --cached -r data results tests && git reset --hard` hoặc clone lại để Git áp dụng `.gitattributes`.
-- **WSL (C):** chạy `make test-asan` trên WSL Ubuntu. Docker Linux đã cho kết quả đạt nên nhiều khả năng đạt, nhưng chưa phải WSL.
+- **WSL (C):** sau khi cài Ubuntu xong, cài `build-essential`, clone/cập nhật repo trên WSL, rồi chạy `make test-asan` và menu 9 trên `patients_large.txt` dưới ASan/UBSan; ghi distro/compiler/commit/kết quả vào đây. Kết quả Docker Linux không thay thế lần chạy WSL này.
 - **Sinh và nạp dữ liệu vẫn O(N²)** trong `PatientStore::add` (xem chương Độ phức tạp trong báo cáo). Ở 10.000 người mất khoảng 0,9 s trên macOS; nhóm quyết định giữ nguyên để không đổi giao diện chung, ghi rõ là hạn chế đã biết.

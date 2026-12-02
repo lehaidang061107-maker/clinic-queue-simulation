@@ -1,1 +1,6 @@
 /build/
+
+# Tep sinh ra khi chay
+data/patients_working.txt
+results/log.txt
+results/run_results.txt

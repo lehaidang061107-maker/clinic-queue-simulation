@@ -1,0 +1,10 @@
+# Bo nho dinh theo N - macOS (G5, Leader/C bo sung)
+# may: macOS 26.5.2 arm64, Apple clang 16.0.0, -O2, commit 8cdfbd1
+# lenh: /usr/bin/time -l ./build/bench --sizes N --reps 1 --out build/mem.csv
+# maximum resident set size (byte), 'peak memory footprint' (byte)
+n,max_rss_bytes,peak_footprint_bytes
+1000,2146304,1687912
+2000,2523136,2064744
+5000,3670016,3211624
+10000,5586944,5095784
+20000,7766016,7684456

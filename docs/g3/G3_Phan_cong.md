@@ -39,7 +39,7 @@ Giai đoạn 3:
 1. Kiểm tra snapshot (menu 5, 7): mỗi phòng hiện người đang khám, giờ xong, số chờ heap và FIFO; phòng trống hiện rõ.
 2. Theo dõi 20 phút đầu của bộ mẫu: lập bảng phút → ai hoàn tất → ai được gọi, đối chiếu tính tay.
 3. Tắt ưu tiên: heap luôn rỗng, mọi người qua FIFO theo thứ tự đến.
-4. Chụp ảnh console các luồng chính (menu, tiếp nhận, snapshot, thống kê, lưu/thoát) vào `docs/Giai Doan 3/img/`.
+4. Chụp ảnh console các luồng chính (menu, tiếp nhận, snapshot, thống kê, lưu/thoát) vào `docs/g3/img/`.
 
 **Ca `a_*`:** phòng trống; phòng bận có cả heap và FIFO; tắt ưu tiên; 20 phút đầu bộ mẫu.
 
@@ -103,4 +103,4 @@ Windows dùng `mingw32-make`; `test-console` cần `sh` của Git Bash hoặc MS
 3. **Kết quả:** bảng ca → mong đợi → thực tế → đạt.
 4. **Còn lại:** lỗi chưa sửa, việc chờ người khác.
 
-[Tổng quan giai đoạn 3](06_Tong_quan_giai_doan_3.md)
+[Tổng quan giai đoạn 3](G3_Tong_quan.md)

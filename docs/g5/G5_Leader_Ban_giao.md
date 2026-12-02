@@ -4,7 +4,7 @@
 
 ## 1. Đã làm gì
 
-Theo mục Leader của [phân công giai đoạn 5](../12_Phan_cong_giai_doan_5.md).
+Theo mục Leader của [phân công giai đoạn 5](G5_Phan_cong.md).
 
 | # | Việc | Trạng thái |
 |---|---|---|

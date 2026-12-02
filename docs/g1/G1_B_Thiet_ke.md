@@ -149,7 +149,7 @@ Danh sách liên kết luôn sắp theo ưu tiên mất O(H) tìm chỗ thêm, n
 
 ## 5. Nguồn tham khảo và điểm tích hợp
 
-- [Phân công](../03_Phan_cong_giai_doan_1.md), [Tổng quan](../02_Tong_quan_giai_doan_1.md).
+- [Phân công](G1_Phan_cong.md), [Tổng quan](G1_Tong_quan.md).
 - [PriorityHeap.h](../../include/PriorityHeap.h), [Statistics.h](../../include/Statistics.h), [PatientStore.h](../../include/PatientStore.h).
 - [Leader](G1_Leader_Thiet_ke.md), [A](G1_A_Thiet_ke.md), [C](G1_C_Thiet_ke.md).
 

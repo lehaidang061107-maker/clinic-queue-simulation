@@ -99,7 +99,7 @@ Danh sach cho (sap xep giam dan):
 ## 4. Kiểm tra tích hợp và kiểm tra chéo
 
 - `Statistics.cpp` và `ConsoleUI.cpp` đã liên kết và chạy trực tiếp cùng `PatientStore` (Thành viên C), `Simulation` (Leader), `LinkedQueue` và `ClinicRoom` (Thành viên A) trong chương trình `clinic_simulator.exe`.
-- **Kiểm tra chéo với Thành viên A:** Chờ Thành viên A đẩy các kịch bản `tests/console/a_*.in` lên nhánh `develop` để B chạy kiểm tra chéo trên Windows (MinGW-w64) và ghi kết quả vào `docs/Giai Doan 3/G3_A_Ban_giao.md`.
+- **Kiểm tra chéo với Thành viên A:** Chờ Thành viên A đẩy các kịch bản `tests/console/a_*.in` lên nhánh `develop` để B chạy kiểm tra chéo trên Windows (MinGW-w64) và ghi kết quả vào `docs/g3/G3_A_Ban_giao.md`.
 - **Kiểm tra chéo với Thành viên C:** Chờ Thành viên C chạy kiểm tra chéo các tệp `tests/console/b_*.in` sau khi nhánh của B được merge vào `develop`.
 
 ## 5. Phần còn lại
@@ -112,6 +112,6 @@ Danh sach cho (sap xep giam dan):
 ## 6. Leader rà soát và sửa (23/11/2026)
 
 - `src/ConsoleUI.cpp`: sửa `#include "Statistics.h` thiếu dấu `"` đóng (lỗi này làm `make` không biên dịch được), trả lại chú thích `} // namespace` và bỏ hai dòng trống thừa. Không đổi logic.
-- Chuyển tệp bàn giao từ `G3_B_Ban_giao.md/G3_B_Ban_giao.md.md` (một thư mục) về `docs/Giai Doan 3/G3_B_Ban_giao.md`.
+- Chuyển tệp bàn giao từ `G3_B_Ban_giao.md/G3_B_Ban_giao.md.md` (một thư mục) về `docs/g3/G3_B_Ban_giao.md`.
 - Thêm `tests/console/b_*.expected`, lấy số liệu từ bảng mục 3, để `make test-console` tự kiểm. Trên macOS (Apple clang 16.0.0), cả 4 ca `b_*` đều đạt.
 - Lưu ý: `b_modes_sample` và `b_no_emergency` ghi đè `results/run_results.txt`; các ca `b_*` khi thoát lưu vào `data/patients_working.txt`. `make test-console` tự cất tệp working trước mỗi ca và trả lại sau khi xong; khi chạy tay thì cần tự xóa.

@@ -1,6 +1,6 @@
 # PHÂN CÔNG GIAI ĐOẠN 1
 
-Giai đoạn này chưa viết code. Mỗi người đọc header được giao, trả lời câu hỏi bằng lời của mình, làm ví dụ, rồi tạo một tệp `.md` trong `docs/Giai Doan 1/`. Chỗ chưa hiểu ghi cuối tệp để hỏi Leader.
+Giai đoạn này chưa viết code. Mỗi người đọc header được giao, trả lời câu hỏi bằng lời của mình, làm ví dụ, rồi tạo một tệp `.md` trong `docs/g1/`. Chỗ chưa hiểu ghi cuối tệp để hỏi Leader.
 
 ## Leader — Cách cả chương trình hoạt động
 
@@ -83,4 +83,4 @@ C đọc bài A, A đọc bài B, B đọc bài C; A đối chiếu ví dụ c�
 4. **Thời gian và bộ nhớ:** theo từng thao tác.
 5. **Nguồn tham khảo và câu hỏi còn vướng.**
 
-[Tổng quan giai đoạn 1](02_Tong_quan_giai_doan_1.md)
+[Tổng quan giai đoạn 1](G1_Tong_quan.md)

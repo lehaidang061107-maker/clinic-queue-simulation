@@ -4,9 +4,9 @@
 
 ### Mốc 0 (Hoàn tất nợ tồn Giai đoạn 3)
 
-- Biên dịch và chạy kiểm thử `mingw32-make test-a` và `test-console` trên môi trường Windows (MSYS2 UCRT64, GCC 17), cập nhật kết quả thực tế vào `docs/Giai Doan 3/G3_A_Ban_giao.md`.
-- Thực hiện kiểm tra chéo các ca console `c_*` của thành viên C trên Windows và ghi nhận kết quả vào `docs/Giai Doan 3/G3_C_Ban_giao.md`.
-- Chụp bổ sung ảnh `docs/Giai Doan 3/img/a_tiep_nhan.png` hiển thị mã phòng được chỉ định khi tiếp nhận bệnh nhân (Menu 4).
+- Biên dịch và chạy kiểm thử `mingw32-make test-a` và `test-console` trên môi trường Windows (MSYS2 UCRT64, GCC 17), cập nhật kết quả thực tế vào `docs/g3/G3_A_Ban_giao.md`.
+- Thực hiện kiểm tra chéo các ca console `c_*` của thành viên C trên Windows và ghi nhận kết quả vào `docs/g3/G3_C_Ban_giao.md`.
+- Chụp bổ sung ảnh `docs/g3/img/a_tiep_nhan.png` hiển thị mã phòng được chỉ định khi tiếp nhận bệnh nhân (Menu 4).
 
 ### Giai đoạn 4 (Đối chiếu nhật ký, kiểm chứng phòng khám, sơ đồ & ảnh)
 
@@ -17,9 +17,9 @@
 - **Đối chiếu nhật ký 60 phút đầu với tính tay:** Theo dõi chi tiết Phòng 3 (khoa Ngoại) từ phút `0` đến phút `60` trên `results/log_1phong_uutien.txt` và đối chiếu từng sự kiện với `data/patients_day.txt`.
 - **Đối chiếu hàng chờ lớn nhất (`maxWaiting`):** Kiểm tra đỉnh hàng chờ từng phòng và toàn hệ thống từ nhật ký so với `RoomStats.maxWaiting` (Menu 8 `saveRunResults`) và `results/comparison.txt` ở cả cấu hình **1 phòng/khoa** và **2 phòng/khoa**.
 - **Sơ đồ & hình ảnh cho báo cáo/slide:**
-  - `docs/Giai Doan 4/img/a_so_do_1_phut.png`: Sơ đồ luồng xử lý trong 1 bước mô phỏng (`Simulation::step()`).
-  - `docs/Giai Doan 4/img/a_menu9.png`: Ảnh kết quả bảng so sánh 4 kịch bản trên Menu 9.
-  - `docs/Giai Doan 4/img/a_nhat_ky.png`: Ảnh đoạn nhật ký minh chứng không ngắt ca (phút 56–58).
+  - `docs/g4/img/a_so_do_1_phut.png`: Sơ đồ luồng xử lý trong 1 bước mô phỏng (`Simulation::step()`).
+  - `docs/g4/img/a_menu9.png`: Ảnh kết quả bảng so sánh 4 kịch bản trên Menu 9.
+  - `docs/g4/img/a_nhat_ky.png`: Ảnh đoạn nhật ký minh chứng không ngắt ca (phút 56–58).
 
 ---
 
@@ -91,7 +91,7 @@ Nguồn đối chiếu: `results/log_1phong_uutien.txt`, tệp xuất thống k�
 ### 3.4. Kiểm chứng quy tắc không ngắt ca (Non-preemption)
 
 - Khi một phòng đã gọi bệnh nhân vào khám (`startTime = t`), phòng giữ trạng thái bận liên tục đến đúng phút `finishTime = t + duration` rồi mới giải phóng ở bước `finishIfDue(finishTime)` trước khi xét gọi ca kế tiếp ở bước `startNext(finishTime)`.
-- Minh chứng thực tế trong `results/log_1phong_uutien.txt` (ảnh `docs/Giai Doan 4/img/a_nhat_ky.png`):
+- Minh chứng thực tế trong `results/log_1phong_uutien.txt` (ảnh `docs/g4/img/a_nhat_ky.png`):
   - Tại phút `47`, Phòng 3 bắt đầu khám `BN132` (mức `2`, thời lượng `11`, `ket thuc=58`).
   - Tại phút `51`, bệnh nhân cấp cứu `BN74` (mức `0`) đến Phòng 3 nhưng không ngắt ca đang khám; `BN74` chờ trong `PriorityHeap` suốt `7` phút (`51` -> `58`) và chỉ được gọi ngay tại phút `58` sau dòng `Hoan tat: BN132 (phong 3)`.
 

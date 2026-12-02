@@ -25,7 +25,7 @@
 
 ## 3. Nộp gì?
 
-- Mỗi người một tệp `docs/Giai Doan 1/G1_<người>_Thiet_ke.md`, làm theo [phân công](03_Phan_cong_giai_doan_1.md).
+- Mỗi người một tệp `docs/g1/G1_<người>_Thiet_ke.md`, làm theo [phân công](G1_Phan_cong.md).
 - Chưa cần code thuật toán, slide, số liệu hay bộ dữ liệu lớn.
 
 ## 4. Tiêu chí duyệt
@@ -34,4 +34,4 @@
 - Thiết kế của 4 người khớp nhau và khớp header; không ai tự đổi quy tắc đã chốt.
 - Ví dụ 3 người cho chờ 0/9/3 khi bật ưu tiên.
 
-[Phân công giai đoạn 1](03_Phan_cong_giai_doan_1.md) · [Tổng quan 6 giai đoạn](../01_Tong_quan_6_giai_doan.md)
+[Phân công giai đoạn 1](G1_Phan_cong.md) · [Tổng quan 6 giai đoạn](../00_Tong_quan_6_giai_doan.md)

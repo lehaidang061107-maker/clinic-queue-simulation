@@ -103,7 +103,7 @@ Mô phỏng chạy theo đồng hồ nguyên (phút). Mỗi bước, hệ thốn
 | **B** | `PriorityHeap`, `Statistics`, Merge Sort | Heap mảng động; thống kê theo mức; Merge Sort | Nối danh sách chờ sắp xếp vào menu; tính tay 4 kịch bản | `bench.cpp`; biểu đồ; nhận xét hiệu năng |
 | **C** | `PatientStore`, `FileIO`, `DataGenerator`, `ConsoleUI` | Kho, đọc/ghi, sinh dữ liệu có seed, menu | Nạp tự động, bộ mẫu 30 bản ghi, nhật ký từng phút, bảng gộp menu 9 | Bộ 10.000 bản ghi, test nạp–lưu–nạp, kiểm thử Windows và Linux |
 
-Nguồn đóng góp chi tiết nằm trong các tệp bàn giao `docs/Giai Doan N/GN_*_Ban_giao.md` và lịch sử commit của kho. `[Mỗi thành viên rà lại bảng này và bổ sung đóng góp thực tế của mình trước khi nộp.]`
+Nguồn đóng góp chi tiết nằm trong các tệp bàn giao `docs/gN/GN_*_Ban_giao.md` và lịch sử commit của kho. `[Mỗi thành viên rà lại bảng này và bổ sung đóng góp thực tế của mình trước khi nộp.]`
 
 ---
 
@@ -453,19 +453,19 @@ Phong 1 (Noi): cho thuong=1, cho uu tien=0, dang kham=BN01, ket thuc=5
 
 `cho thuong` là số người trong FIFO, `cho uu tien` là số người trong heap, `dang kham` là mã người đang khám, `ket thuc` là phút ca khám xong.
 
-**Hình 8.1** Menu chính (Windows, cmd): ![Menu chính](../Giai%20Doan%203/img/a_menu.png)
+**Hình 8.1** Menu chính (Windows, cmd): ![Menu chính](../g3/img/a_menu.png)
 
-**Hình 8.2** Nạp dữ liệu từ tệp: ![Nạp dữ liệu](../Giai%20Doan%203/img/a_nap_du_lieu.png)
+**Hình 8.2** Nạp dữ liệu từ tệp: ![Nạp dữ liệu](../g3/img/a_nap_du_lieu.png)
 
-**Hình 8.3** Tiếp nhận một bệnh nhân (xếp phòng ngay): ![Tiếp nhận](../Giai%20Doan%203/img/a_tiep_nhan.png)
+**Hình 8.3** Tiếp nhận một bệnh nhân (xếp phòng ngay): ![Tiếp nhận](../g3/img/a_tiep_nhan.png)
 
-**Hình 8.4** Thống kê chờ theo mức ưu tiên ở phút 29 (menu 7): ![Thống kê](../Giai%20Doan%203/img/a_thong_ke.png)
+**Hình 8.4** Thống kê chờ theo mức ưu tiên ở phút 29 (menu 7): ![Thống kê](../g3/img/a_thong_ke.png)
 
-**Hình 8.5** So sánh 4 kịch bản (menu 9) trên `patients_day.txt`: ![So sánh](../Giai%20Doan%204/img/a_menu9.png)
+**Hình 8.5** So sánh 4 kịch bản (menu 9) trên `patients_day.txt`: ![So sánh](../g4/img/a_menu9.png)
 
-**Hình 8.6** Lưu dữ liệu và thoát: ![Lưu thoát](../Giai%20Doan%203/img/a_luu_thoat.png)
+**Hình 8.6** Lưu dữ liệu và thoát: ![Lưu thoát](../g3/img/a_luu_thoat.png)
 
-**Hình 8.7** Lưu đồ một bước mô phỏng: ![Lưu đồ](../Giai%20Doan%204/img/a_so_do_1_phut.png)
+**Hình 8.7** Lưu đồ một bước mô phỏng: ![Lưu đồ](../g4/img/a_so_do_1_phut.png)
 
 ---
 
@@ -579,7 +579,7 @@ Dữ liệu `patients_day.txt`: 180 người (mức 0: 20, mức 1: 87, mức 2:
 | 2 phòng, bật ưu tiên | 2,55 / 8 | 4,30 / 19 | 4,03 / 32 | 3,99 | 7 | 492 |
 | 2 phòng, tắt ưu tiên | 2,55 / 8 | 5,03 / 22 | 3,34 / 16 | 4,07 | 7 | 492 |
 
-![Chờ trung bình theo mức ưu tiên và kịch bản](../Giai%20Doan%205/img/b_cho_trung_binh.png)
+![Chờ trung bình theo mức ưu tiên và kịch bản](../g5/img/b_cho_trung_binh.png)
 
 **Nhận xét.**
 
@@ -613,9 +613,9 @@ Thời gian mô phỏng, trung vị 5 lần (ms), **Windows** (số đo sạch h
 | 10.000 | 7,995 | 7,611 | 7,436 | 7,661 | 1,584 | 1.192,5 |
 | 20.000 | 17,720 | 16,450 | 17,474 | 15,819 | 3,575 | 5.921,4 |
 
-![Thời gian mô phỏng theo N](../Giai%20Doan%205/img/b_thoi_gian_mo_phong.png)
+![Thời gian mô phỏng theo N](../g5/img/b_thoi_gian_mo_phong.png)
 
-![Merge Sort so với N log N](../Giai%20Doan%205/img/b_merge_sort_nlogn.png)
+![Merge Sort so với N log N](../g5/img/b_merge_sort_nlogn.png)
 
 **Độ dốc log–log** (giữa N = 1.000 và N = 20.000; độ dốc 1 là tuyến tính, 2 là bình phương):
 
@@ -731,7 +731,7 @@ ASan của Apple clang trên máy macOS của nhóm dừng ngay lúc khởi đ�
 4. R. W. Floyd. "Algorithm 245: Treesort 3." *Communications of the ACM* 7(12), 701, 1964.
 5. D. E. Knuth. *The Art of Computer Programming, Vol. 3: Sorting and Searching*, 2nd ed. Addison-Wesley, 1998. (Merge Sort và tính ổn định.)
 6. ISO/IEC 14882:2017. *Programming Language C++* (C++17).
-7. Tài liệu nội bộ của nhóm: `README.md`, `01_Tong_quan_6_giai_doan.md`, và các tệp thiết kế, bàn giao trong `docs/Giai Doan 1` đến `docs/Giai Doan 6`.
+7. Tài liệu nội bộ của nhóm: `README.md`, `docs/00_Tong_quan_6_giai_doan.md`, và các tệp thiết kế, bàn giao trong `docs/g1` đến `docs/g6`.
 
 `[Nhóm bổ sung bài báo gốc hoặc tài liệu giảng viên gợi ý nếu thuộc nhóm yêu cầu chương Cơ sở lý thuyết riêng, và mọi nguồn đã tham khảo thêm.]`
 

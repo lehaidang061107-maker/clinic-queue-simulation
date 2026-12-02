@@ -76,4 +76,4 @@ C chạy test của A, A chạy test của B, B chạy test của C.
 3. **Kết quả:** bảng ca → mong đợi → thực tế → đạt.
 4. **Còn lại:** lỗi chưa sửa, việc chờ người khác.
 
-[Tổng quan giai đoạn 2](04_Tong_quan_giai_doan_2.md)
+[Tổng quan giai đoạn 2](G2_Tong_quan.md)

@@ -7,7 +7,7 @@
 - **Hoàn thiện nợ Giai đoạn 3 (Mốc 0 phân công G4):**
   - Sửa `Statistics::reset(int roomCount)` trong `src/Statistics.cpp`: cấp phát mảng động `new RoomStats[roomCount]` trước khi xóa mảng cũ và đặt lại toàn bộ bộ đếm, đảm bảo cam kết an toàn ngoại lệ mạnh (strong exception safety) khi `Simulation::initialize` gọi `reset`.
   - Bọc mảng con trỏ bằng `std::unique_ptr` trong `makeSortedWaitReport` để tránh rò rỉ bộ nhớ nếu cấp phát mảng tạm thất bại.
-  - Chạy kiểm tra chéo các kịch bản `tests/console/a_*.in` của Thành viên A trên Windows (MinGW-w64) và cập nhật kết quả vào `docs/Giai Doan 3/G3_A_Ban_giao.md`.
+  - Chạy kiểm tra chéo các kịch bản `tests/console/a_*.in` của Thành viên A trên Windows (MinGW-w64) và cập nhật kết quả vào `docs/g3/G3_A_Ban_giao.md`.
 - **Bổ sung hàm tính thời gian chờ trung bình chung toàn hệ thống (Mốc 1 & Mục 4.1 phân công G4):**
   - Bổ sung vào `include/Statistics.h` và `src/Statistics.cpp` các phương thức:
     - `totalStartedCount() const`: tổng số bệnh nhân đã bắt đầu khám của cả 3 mức ưu tiên.
@@ -126,7 +126,7 @@ Cho TB chung=4.07222 (733/180), Da hoan tat=180, cho he thong lon nhat=7 (P1=2, 
 ## 4. Kiểm tra tích hợp và kiểm tra chéo
 
 - `Statistics.h` và `Statistics.cpp` đã liên kết, biên dịch sạch và chạy trực tiếp cùng `PatientStore` và `FileIO` (Thành viên C), `Simulation` (Leader), `LinkedQueue` và `ClinicRoom` (Thành viên A) trong `clinic_simulator.exe`.
-- **Kiểm tra chéo Giai đoạn 3 với Thành viên A:** Đã chạy toàn bộ kịch bản `tests/console/a_*.in` của A trên Windows (MinGW-w64) và ghi nhận kết quả đạt vào `docs/Giai Doan 3/G3_A_Ban_giao.md`.
+- **Kiểm tra chéo Giai đoạn 3 với Thành viên A:** Đã chạy toàn bộ kịch bản `tests/console/a_*.in` của A trên Windows (MinGW-w64) và ghi nhận kết quả đạt vào `docs/g3/G3_A_Ban_giao.md`.
 - **Kiểm tra chéo Giai đoạn 4:**
   - B chạy các ca `tests/console/c_*.in` của Thành viên C trên Windows (MinGW-w64): cả `c_day_summary` và `c_compare_export` đều chạy khớp đầu ra mong đợi và xuất đúng định dạng tệp `results/comparison.txt`.
   - A chạy kiểm tra chéo các ca `tests/console/b_*.in` của B: Đã chạy đạt trên Windows (MSYS2 UCRT64): b_empty_avg và b_format_example_2 đều khớp .expected.

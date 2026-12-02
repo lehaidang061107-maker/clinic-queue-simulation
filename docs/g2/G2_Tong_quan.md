@@ -34,7 +34,7 @@
 ## 4. Nộp gì?
 
 - Mã `src/*.cpp` phần mình, test trong `tests/`.
-- Bàn giao `docs/Giai Doan 2/G2_<người>_Ban_giao.md`.
+- Bàn giao `docs/g2/G2_<người>_Ban_giao.md`.
 
 ## 5. Tiêu chí duyệt
 
@@ -46,4 +46,4 @@
 - Reset và hủy không xóa nhầm bệnh nhân, không để con trỏ treo.
 - Chạy được trên Windows và macOS.
 
-[Phân công giai đoạn 2](05_Phan_cong_giai_doan_2.md) · [Tổng quan 6 giai đoạn](../01_Tong_quan_6_giai_doan.md)
+[Phân công giai đoạn 2](G2_Phan_cong.md) · [Tổng quan 6 giai đoạn](../00_Tong_quan_6_giai_doan.md)

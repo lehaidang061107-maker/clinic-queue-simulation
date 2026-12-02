@@ -132,7 +132,7 @@ DSLK tăng theo số người, không cần dịch phần tử, nhưng tốn con
 
 ## 5. Nguồn tham khảo và điểm tích hợp
 
-- [Phân công](../03_Phan_cong_giai_doan_1.md), [Tổng quan](../02_Tong_quan_giai_doan_1.md).
+- [Phân công](G1_Phan_cong.md), [Tổng quan](G1_Tong_quan.md).
 - [LinkedQueue.h](../../include/LinkedQueue.h), [ClinicRoom.h](../../include/ClinicRoom.h), [Patient.h](../../include/Patient.h).
 - [Thiết kế Leader](G1_Leader_Thiet_ke.md), [Thiết kế B](G1_B_Thiet_ke.md): hợp đồng heap, trạng thái và thống kê.
 

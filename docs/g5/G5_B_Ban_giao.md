@@ -4,11 +4,11 @@
 
 ## 1. Da lam gi
 
-Theo muc B cua [phan cong giai doan 5](../12_Phan_cong_giai_doan_5.md):
+Theo muc B cua [phan cong giai doan 5](G5_Phan_cong.md):
 
 - Kiem tra va chay `make bench` voi bon cau hinh, nam kich thuoc va 5 lan lap.
 - Luu ket qua tren Windows vao `results/bench_windows.csv`.
-- Ve ba bieu do trong `docs/Giai Doan 5/img/`.
+- Ve ba bieu do trong `docs/g5/img/`.
 - Chay test rieng cua B va cac ca console lien quan.
 
 ## 2. Cach chay
@@ -88,7 +88,7 @@ Thời gian mô phỏng, trung vị 5 lần, bật ưu tiên (ms):
 
 Độ dốc log–log giữa N = 1.000 và N = 20.000 (mô phỏng, bật ưu tiên): trước 2,16 (1 phòng) và 2,14 (2 phòng), tức tăng theo N²; sau 1,25 và 0,97, tức gần N. Ở N = 20.000, bản sau nhanh hơn khoảng 160 lần (1 phòng) và 80 lần (2 phòng). Phút kết thúc ngày không đổi (67.950 với 1 phòng và 34.012 với 2 phòng ở N = 20.000, ở cả hai bản), nhất quán với lịch khám không đổi.
 
-Biểu đồ: [trước/sau tối ưu](../Giai%20Doan%206/img/g6_truoc_sau_toi_uu.png), [các thành phần thời gian](../Giai%20Doan%206/img/g6_thanh_phan_thoi_gian.png), [macOS và Windows](../Giai%20Doan%206/img/g6_macos_windows.png).
+Biểu đồ: [trước/sau tối ưu](../g6/img/g6_truoc_sau_toi_uu.png), [các thành phần thời gian](../g6/img/g6_thanh_phan_thoi_gian.png), [macOS và Windows](../g6/img/g6_macos_windows.png).
 
 Nhận xét đối chiếu độ phức tạp:
 

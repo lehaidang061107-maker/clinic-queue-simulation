@@ -37,7 +37,7 @@ Giai đoạn 4:
 1. **Đối chiếu với tính tay:** theo dõi phòng Ngoại trong 60 phút đầu của nhật ký trên `patients_day.txt` (1 phòng/khoa, bật ưu tiên). Lập bảng phút → ai hoàn tất → ai được gọi → số chờ heap/FIFO.
 2. **Hàng chờ lớn nhất:** lấy số người chờ lớn nhất của từng phòng từ nhật ký, so với `maxWaiting` trong `results/comparison.txt`, ở cả 1 phòng và 2 phòng/khoa. Lệch thì báo B và Leader.
 3. **Không ngắt ca:** trong nhật ký, người đã vào khám giữ phòng đến đúng giờ kết thúc; kiểm một đoạn có cấp cứu đến lúc phòng bận.
-4. Sơ đồ một phút (hoàn tất → tiếp nhận/xếp phòng → gọi khám); ảnh menu 9 và một đoạn nhật ký trong `docs/Giai Doan 4/img/`.
+4. Sơ đồ một phút (hoàn tất → tiếp nhận/xếp phòng → gọi khám); ảnh menu 9 và một đoạn nhật ký trong `docs/g4/img/`.
 
 **Ca `a_*`:** nhật ký có cấp cứu đến khi phòng bận (dùng `three_patients.txt`), có dòng gọi cấp cứu ngay sau ca hiện tại.
 
@@ -107,4 +107,4 @@ Windows dùng `mingw32-make`; `test-console` cần `sh` của Git Bash hoặc MS
 3. **Kết quả:** bảng ca → mong đợi → thực tế → đạt; số liệu so sánh ghi rõ lấy từ tệp nào trong `results/`.
 4. **Còn lại:** lỗi chưa sửa, việc chờ người khác.
 
-[Tổng quan giai đoạn 4](08_Tong_quan_giai_doan_4.md)
+[Tổng quan giai đoạn 4](G4_Tong_quan.md)

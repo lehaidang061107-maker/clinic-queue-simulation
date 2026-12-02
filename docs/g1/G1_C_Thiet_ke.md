@@ -161,7 +161,7 @@ DSLK chèn không dời đối tượng và giữ địa chỉ ổn định, nh�
 
 ## 5. Nguồn tham khảo và điểm tích hợp
 
-- [Phân công](../03_Phan_cong_giai_doan_1.md), [Tổng quan](../02_Tong_quan_giai_doan_1.md).
+- [Phân công](G1_Phan_cong.md), [Tổng quan](G1_Tong_quan.md).
 - [PatientStore.h](../../include/PatientStore.h), [FileIO.h](../../include/FileIO.h), [ConsoleUI.h](../../include/ConsoleUI.h), [DataGenerator.h](../../include/DataGenerator.h).
 - [Patient.h](../../include/Patient.h), [SimulationConfig.h](../../include/SimulationConfig.h), [Simulation.h](../../include/Simulation.h), [Tệp mẫu](../../data/format_example.txt).
 - [Leader](G1_Leader_Thiet_ke.md), [A](G1_A_Thiet_ke.md), [B](G1_B_Thiet_ke.md).

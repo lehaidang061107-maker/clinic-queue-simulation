@@ -4,7 +4,7 @@
 
 ## 1. Đã làm gì
 
-Đánh số theo mục 2 của [phân công giai đoạn 4](../09_Phan_cong_giai_doan_4.md).
+Đánh số theo mục 2 của [phân công giai đoạn 4](G4_Phan_cong.md).
 
 1. **Phút kết thúc ngày:** thêm `int Simulation::lastFinishMinute() const`. Giá trị là `finishTime` lớn nhất trong các người đã khám xong, bằng −1 nếu chưa ai xong. Hàm duyệt kho, O(N). Khi ngày đã kết thúc và có bệnh nhân, giá trị bằng `lastProcessedMinute()` (test có kiểm). **C dùng hàm này cho cột "phút kết thúc" trong bảng menu 9.**
 2. **Test bất biến trọn ngày** (`fullDay` trong `tests/test_leader.cpp`):

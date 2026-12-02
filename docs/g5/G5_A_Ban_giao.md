@@ -17,8 +17,8 @@
   - Tính kích thước tĩnh (`sizeof`) từng cấu trúc dữ liệu lõi và ước lượng bộ nhớ lý thuyết theo kích thước đầu vào $N \in \{1.000, 2.000, 5.000, 10.000, 20.000\}$.
   - Đo bộ nhớ đỉnh thực tế (`PeakWorkingSetSize` qua Win32 API `GetProcessMemoryInfo`) khi thực thi `./build/bench` trên từng mức $N$, đối chiếu giữa lý thuyết và thực tế để kiểm chứng độ phức tạp không gian $O(n)$.
 - **Kiểm tra chéo và chụp ảnh tư liệu cho slide:**
-  - Hoàn tất xác nhận kiểm tra chéo các ca `tests/console/b_*.in` trong `docs/Giai Doan 4/G4_B_Ban_giao.md`.
-  - Chạy kiểm tra chéo `mingw32-make bench` của Thành viên B & Leader trên Windows và lưu ảnh chụp màn hình tại `docs/Giai Doan 5/img/a_bench.png`.
+  - Hoàn tất xác nhận kiểm tra chéo các ca `tests/console/b_*.in` trong `docs/g4/G4_B_Ban_giao.md`.
+  - Chạy kiểm tra chéo `mingw32-make bench` của Thành viên B & Leader trên Windows và lưu ảnh chụp màn hình tại `docs/g5/img/a_bench.png`.
 
 ---
 
@@ -100,7 +100,7 @@ Trong `bench.exe`, tại đỉnh cao nhất tồn tại đồng thời 2 kho b�
 ## 5. Kiểm tra chéo hiệu năng và tư liệu hình ảnh
 
 - **Kiểm tra chéo `make bench` trên Windows:** Đã biên dịch và chạy thành công `mingw32-make bench` với cờ `-O2` trên đủ 5 kích thước (`1.000` đến `20.000`, `5` lần/điểm). Thời gian mô phỏng cốt lõi (`sim_med`) trên Windows đạt `0,86–0,99` ms ở `N = 1.000` và chỉ `14,44–18,86` ms ở `N = 20.000` (tăng tuyến tính theo $N$), xác nhận tối ưu con trỏ `arrivalCursor_` của Leader hoạt động ổn định trên cả Windows lẫn macOS.
-- **Ảnh chụp minh họa:** Kết quả chạy `mingw32-make bench` trên Windows được lưu tại [`docs/Giai Doan 5/img/a_bench.png`](img/a_bench.png) phục vụ slide thuyết trình.
+- **Ảnh chụp minh họa:** Kết quả chạy `mingw32-make bench` trên Windows được lưu tại [`docs/g5/img/a_bench.png`](img/a_bench.png) phục vụ slide thuyết trình.
 
 ---
 

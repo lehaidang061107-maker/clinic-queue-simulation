@@ -225,8 +225,8 @@ Bộ nhớ chính O(N + R) cho kho, node hàng, mảng con trỏ và phòng khi 
 Nguồn đặc tả nội bộ:
 
 - [README — quy tắc chung](../../README.md).
-- [Phân công giai đoạn 1 — phần Leader](../03_Phan_cong_giai_doan_1.md).
-- [Tổng quan giai đoạn 1](../02_Tong_quan_giai_doan_1.md).
+- [Phân công giai đoạn 1 — phần Leader](G1_Phan_cong.md).
+- [Tổng quan giai đoạn 1](G1_Tong_quan.md).
 - [Patient.h](../../include/Patient.h), [SimulationConfig.h](../../include/SimulationConfig.h), [Simulation.h](../../include/Simulation.h).
 - Đối chiếu [ClinicRoom.h](../../include/ClinicRoom.h), [PatientStore.h](../../include/PatientStore.h), [Statistics.h](../../include/Statistics.h), [PriorityHeap.h](../../include/PriorityHeap.h), [LinkedQueue.h](../../include/LinkedQueue.h).
 

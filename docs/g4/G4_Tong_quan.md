@@ -34,7 +34,7 @@
 ## 4. Nộp gì?
 
 - Mã, test trong `tests/`, ca menu trong `tests/console/`.
-- Bàn giao `docs/Giai Doan 4/G4_<người>_Ban_giao.md`; ảnh trong `docs/Giai Doan 4/img/`.
+- Bàn giao `docs/g4/G4_<người>_Ban_giao.md`; ảnh trong `docs/g4/img/`.
 - Kết quả chính thức từ `patients_day.txt`, commit vào `results/`: `comparison.txt`, `log_1phong_uutien.txt`. Không commit `build/` hay đầu ra test tự động.
 
 ## 5. Tiêu chí duyệt
@@ -46,4 +46,4 @@
 - Có giải thích bằng số liệu cho trường hợp 2 phòng bật/tắt ưu tiên trùng kết quả.
 - Mọi con số trong nhận xét có trong `results/comparison.txt`.
 
-[Phân công giai đoạn 4](09_Phan_cong_giai_doan_4.md) · [Tổng quan 6 giai đoạn](../01_Tong_quan_6_giai_doan.md)
+[Phân công giai đoạn 4](G4_Phan_cong.md) · [Tổng quan 6 giai đoạn](../00_Tong_quan_6_giai_doan.md)

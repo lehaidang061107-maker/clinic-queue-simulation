@@ -31,7 +31,7 @@
 ## 4. Nộp gì?
 
 - Mã, test trong `tests/`, kịch bản trong `tests/console/`.
-- Bàn giao `docs/Giai Doan 3/G3_<người>_Ban_giao.md`; ảnh console trong `docs/Giai Doan 3/img/`.
+- Bàn giao `docs/g3/G3_<người>_Ban_giao.md`; ảnh console trong `docs/g3/img/`.
 - Không commit `build/` hay tệp kết quả sinh ra khi chạy test.
 
 ## 5. Tiêu chí duyệt
@@ -45,4 +45,4 @@
 - Lỗi ghi tệp báo rõ, không báo "đã lưu".
 - Ví dụ 3 người qua menu: chờ 0/9/3 (bật ưu tiên), 0/4/8 (tắt).
 
-[Phân công giai đoạn 3](07_Phan_cong_giai_doan_3.md) · [Tổng quan 6 giai đoạn](../01_Tong_quan_6_giai_doan.md)
+[Phân công giai đoạn 3](G3_Phan_cong.md) · [Tổng quan 6 giai đoạn](../00_Tong_quan_6_giai_doan.md)

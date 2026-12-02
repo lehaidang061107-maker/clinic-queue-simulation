@@ -22,7 +22,7 @@ Thứ tự cố định trong phút `m`:
 
 ## 3. Độ phức tạp
 
-Đã cập nhật ở giai đoạn 5 (con trỏ duyệt người đến, bộ đếm hoàn tất): xem [nháp Độ phức tạp và hiệu năng](../Giai%20Doan%205/G5_Leader_Do_phuc_tap_nhap.md). Bản G4 (duyệt lại cả kho mỗi phút, O(T·(N + R) + N·(R + log q))) không còn đúng với mã hiện tại.
+Đã cập nhật ở giai đoạn 5 (con trỏ duyệt người đến, bộ đếm hoàn tất): xem [nháp Độ phức tạp và hiệu năng](../g5/G5_Leader_Do_phuc_tap_nhap.md). Bản G4 (duyệt lại cả kho mỗi phút, O(T·(N + R) + N·(R + log q))) không còn đúng với mã hiện tại.
 
 ## 4. Vì sao 2 phòng bật/tắt ưu tiên có lúc cho kết quả giống hệt
 

@@ -5,7 +5,7 @@ Mỗi người làm trên nhánh riêng, mở PR vào **`develop`**. Trước kh
 ## Leader
 
 1. Duyệt `make bench` của B: đúng `-O2`, tắt in từng phút và nhật ký, tách thời gian sinh dữ liệu.
-2. ~~Quyết định tối ưu~~ — **đã làm**, xem [bàn giao Leader G5](Giai%20Doan%205/G5_Leader_Ban_giao.md). B cần đo lại bằng `make bench` để có bảng trước/sau chính thức (bản trước: commit `08345d0`). Chi tiết cách làm:
+2. ~~Quyết định tối ưu~~ — **đã làm**, xem [bàn giao Leader G5](G5_Leader_Ban_giao.md). B cần đo lại bằng `make bench` để có bảng trước/sau chính thức (bản trước: commit `08345d0`). Chi tiết cách làm:
    - nếu làm: giữ con trỏ chạy dọc kho và bộ đếm người chưa xong thay vì duyệt lại cả kho mỗi phút; kiểm `test-all`, `test-console`, `comparison.txt` trùng từng byte; báo B đo lại;
    - nếu không làm: ghi lý do kèm số đo.
 3. Viết nháp mục **Độ phức tạp và hiệu năng** cho báo cáo, đối chiếu với số đo của B.
@@ -35,7 +35,7 @@ Mỗi người làm trên nhánh riêng, mở PR vào **`develop`**. Trước kh
    - đo bằng `std::chrono::steady_clock`: sinh dữ liệu, mô phỏng, Merge Sort, nạp và lưu tệp;
    - chạy `make bench MACHINE=<máy>` (Windows: `mingw32-make bench MACHINE=windows`), ghi `results/bench_<máy>.csv`; `make bench-quick` để thử nhanh. Cột `n,rooms,priority,run,gen_ms,sim_ms,sort_ms,load_ms,save_ms,end_minute`; đầu tệp ghi máy, hệ điều hành, compiler, cờ, commit.
 2. Đo trên ít nhất 2 máy (macOS của Leader, Windows của C).
-3. Vẽ biểu đồ vào `docs/Giai Doan 5/img/`:
+3. Vẽ biểu đồ vào `docs/g5/img/`:
    - thời gian mô phỏng theo N, 4 cấu hình, trục log–log;
    - thời gian Merge Sort theo N, so với N log N;
    - cột chờ TB theo mức × kịch bản từ `results/comparison.txt`.
@@ -71,4 +71,4 @@ Với mỗi máy, ghi hệ điều hành, compiler, commit và dòng tổng kế
 3. **Kết quả:** bảng ca → mong đợi → thực tế → đạt.
 4. **Còn lại:** lỗi chưa sửa, việc chờ người khác.
 
-[Tổng quan giai đoạn 5](11_Tong_quan_giai_doan_5.md)
+[Tổng quan giai đoạn 5](G5_Tong_quan.md)

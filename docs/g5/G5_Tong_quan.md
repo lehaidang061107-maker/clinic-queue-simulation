@@ -37,7 +37,7 @@
 - Mã: `tests/bench.cpp`, target `bench` trong Makefile, test bổ sung.
 - Dữ liệu: `data/patients_large.txt`.
 - Kết quả: `results/bench_<máy>.csv`, `results/memory_<máy>.txt`.
-- Bàn giao: `docs/Giai Doan 5/G5_<người>_Ban_giao.md`; biểu đồ trong `docs/Giai Doan 5/img/`.
+- Bàn giao: `docs/g5/G5_<người>_Ban_giao.md`; biểu đồ trong `docs/g5/img/`.
 
 ## 5. Tiêu chí duyệt
 
@@ -49,4 +49,4 @@
 - Nếu có tối ưu: test đạt, `comparison.txt` trùng từng byte, có bảng trước/sau.
 - Bảng kiểm thử phủ mọi ca trong `tests/` và `tests/console/`.
 
-[Phân công giai đoạn 5](12_Phan_cong_giai_doan_5.md) · [Tổng quan 6 giai đoạn](../01_Tong_quan_6_giai_doan.md)
+[Phân công giai đoạn 5](G5_Phan_cong.md) · [Tổng quan 6 giai đoạn](../00_Tong_quan_6_giai_doan.md)

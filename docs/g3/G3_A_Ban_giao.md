@@ -1,6 +1,6 @@
 # Bàn giao Giai đoạn 3 — Thành viên A
 
-**Phụ trách:** `src/LinkedQueue.cpp`, `src/ClinicRoom.cpp` (chỉ sửa khi phát hiện lỗi), `tests/test_a.cpp`, kịch bản `tests/console/a_*.in` kèm `.expected`, ảnh console trong `docs/Giai Doan 3/img/`.
+**Phụ trách:** `src/LinkedQueue.cpp`, `src/ClinicRoom.cpp` (chỉ sửa khi phát hiện lỗi), `tests/test_a.cpp`, kịch bản `tests/console/a_*.in` kèm `.expected`, ảnh console trong `docs/g3/img/`.
 
 > Leader đã rà soát và viết lại bàn giao này ngày 23/11/2026.
 >
